@@ -74,7 +74,7 @@
       </div>
       <div class="scale">
         <button [disabled]="zoom()===1" (click)="scale(-0.5)" aria-label="Alejar">−</button>
-        <button (click)="scale(-3)" aria-label="Restablecer zoom">{{zoom()*100}}%</button>
+        <button (click)="scale(-3)" [attr.aria-label]="'Restablecer zoom, ' + zoom()*100 + '%'">{{zoom()*100}}%</button>
         <button [disabled]="zoom()>=3" (click)="scale(0.5)" aria-label="Acercar">+</button>
       </div>
     </div>

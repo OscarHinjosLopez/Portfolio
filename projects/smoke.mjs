@@ -18,7 +18,7 @@ async function checkPage(page, name) {
   for (const { id, impact, nodes } of report.violations) {
     const description = name + ' ' + impact + ' ' + id + ' ' + nodes.map(n => n.target).join(' | ');
     console.log(description, nodes[0].failureSummary);
-    if (['critical', 'serious'].includes(impact)) problems.push(description);
+    problems.push(description);
   }
   console.log(name, 'checked', report.passes.length, 'rules passed');
 }
@@ -89,7 +89,7 @@ async function run(width) {
     await expect(summary).toHaveText(/20\s*min/);
     await button('Intercambiar origen y destino').click();
     await button('Acercar').click();
-    await expect(button('Restablecer zoom')).toHaveText('150%');
+    await expect(button('Restablecer zoom, 150%')).toHaveText('150%');
     await page.getByLabel('Simular cierre').selectOption('4');
     await expect(summary).toHaveText(/14\s*min/);
     await back();

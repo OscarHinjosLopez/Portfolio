@@ -3,8 +3,8 @@
     <app-section-heading
       id="how-i-build-heading"
       eyebrow="05 / PROCESO"
-      title="Cómo construyo frontend"
-      description="Principios que aplico para construir interfaces mantenibles, rápidas y preparadas para evolucionar."
+      title="Cómo trabajo"
+      description="Cuatro decisiones de estos proyectos, con el código que las hace posibles."
     />
     <ol class="principles">
       @for (principle of principles; track principle.index) {
@@ -15,6 +15,7 @@
           </div>
           <h3>{{ principle.title }}</h3>
           <p>{{ principle.description }}</p>
+          <a [href]="code + principle.source">{{ principle.action }} <span aria-hidden="true">↗</span></a>
         </li>
       }
     </ol>

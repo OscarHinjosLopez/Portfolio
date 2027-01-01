@@ -5,7 +5,7 @@ article { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap
 .sector,.company { color: #2446d9; }
 .company::before { content: ' / '; }
 .location,.period { color: #4b505c; font-size: 1.05rem; }
-h3 { font: 650 clamp(1.65rem,2.5vw,2.6rem)/1.14 'Sora',sans-serif; letter-spacing: -.06em; margin: .6rem 0; }
+h3 { font: 650 clamp(1.65rem,2.5vw,2.6rem)/1.14 'Sora',sans-serif; letter-spacing: -.045em; margin: .6rem 0; }
 .summary { max-width: 45rem; line-height: 1.5; font-size: clamp(1.12rem,1.42vw,1.32rem); margin: 1.1rem 0; }
 details { margin: 1.2rem 0; }
 summary { cursor: pointer; color: #2141c6; font-weight: 650; list-style: none; width: fit-content; padding: .5rem 0; }
@@ -17,4 +17,6 @@ details[open] summary::before { content: '−'; }
 .technologies { display: flex; flex-wrap: wrap; list-style: none; margin: 1rem 0 0; padding: 0; gap: .5rem; }
 @media (max-width: 50rem) {
   article { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+  .company { display: block; margin-top: .2em; }
+  .company::before { content: none; }
 }

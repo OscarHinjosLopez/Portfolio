@@ -9,9 +9,14 @@ describe('HowIBuildComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(
       [...element.querySelectorAll('ol > li h3')].map((heading) => heading.textContent?.trim()),
-    ).toEqual(['Arquitectura', 'Rendimiento', 'Calidad', 'UX & Accesibilidad']);
+    ).toEqual(['Arquitectura', 'Rendimiento', 'Calidad', 'Accesibilidad']);
     expect(element.querySelectorAll('ol > li').length).toBe(4);
-    expect(element.textContent).toContain('Lazy loading');
-    expect(element.textContent).toContain('Testing');
+    const links = [...element.querySelectorAll<HTMLAnchorElement>('ol > li a')];
+    expect(links).toHaveLength(4);
+    expect(links.map((a) => a.href.split('/projects/')[1])).toEqual([
+      'via/network.ts', 'cota/useTerrain.ts', 'pliego/art.test.mjs', 'via/app.html',
+    ]);
+    expect(element.textContent).toContain('Deshacer');
+    expect(element.textContent).toContain('teclado');
   });
 });

@@ -9,12 +9,8 @@
 }
 
 header {
-  background: rgba(v.$background-primary, 0.94);
+  background: v.$background-primary;
   border-bottom: 1px solid v.$border;
-  @supports (backdrop-filter: blur(12px)) {
-    background: rgba(v.$background-primary, 0.78);
-    backdrop-filter: blur(12px);
-  }
 }
 
 .navbar {
@@ -126,5 +122,5 @@ header {
 }
 
 .brand { font-weight: 800; letter-spacing: -.06em; font-size: 1.75rem; }
-.navigation-links a[aria-current='location'] { color: #2346d9; text-decoration: underline; text-underline-offset: .35em; }
+.navigation-links a[aria-current='location'] { color: #1837b8; text-decoration: underline; text-underline-offset: .35em; }
 .navigation-panel > a:hover { background: #2346d9; color: #fff; }

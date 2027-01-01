@@ -16,6 +16,8 @@
 }
 .principle {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid v.$border-hover;
   padding-top: v.$space-5;
 }
@@ -35,12 +37,15 @@
   font-size: v.$font-caption;
 }
 h3 {
-  @include m.heading(v.$font-body-lg);
+  @include m.heading(clamp(1.48rem,1.9vw,1.9rem));
+  letter-spacing: -.045em;
   margin-block: v.$space-5 v.$space-3;
 }
 .principle p {
   color: v.$text-secondary;
-  font-size: v.$font-body-sm;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
 }
 @include m.min-width(v.$breakpoint-tablet) {
   .principles {
@@ -56,3 +61,14 @@ h3 {
     gap: v.$space-3;
   }
 }
+
+.principle a {
+  color: #1b38bb;
+  margin-top: auto;
+  padding: .6rem 0;
+  width: fit-content;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.principle a:hover { color: #101219; }
