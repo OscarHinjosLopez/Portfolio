@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { Resvg } from '@resvg/resvg-js';
 import { create } from 'fontkit';
+import woff from 'wawoff2';
 
 const output = new URL('../dist/oscar-portfolio/browser/', import.meta.url);
 const location = relative => new URL(relative, output);
@@ -8,7 +9,9 @@ const read = relative => readFile(location(relative), 'utf8');
 const origin = (await read('sitemap.xml')).match(/<loc>(https?:\/\/[^/]+)\//)?.[1];
 if (!origin) throw new Error('Missing production origin in sitemap');
 const svgRoot = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">';
-const sora = create(await readFile(location('assets/fonts/sora.woff2')));
+// Fontkit variations need the decompressed OpenType tables.
+const compressed = await readFile(location('assets/fonts/sora.woff2'));
+const sora = create(Buffer.from(await woff.decompress(compressed)));
 const faces = new Map();
 
 // Draw letters as paths so cards are identical on hosts with no installed fonts.
