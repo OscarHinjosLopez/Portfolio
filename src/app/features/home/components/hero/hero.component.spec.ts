@@ -12,7 +12,7 @@ describe('HeroComponent', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelectorAll('h1')).toHaveLength(1);
-    expect(element.querySelector('h1')?.textContent).toMatch(/Oscars*Hinjos.*Frontend Developer/s);
+    expect(element.querySelector('h1')?.textContent).toMatch(/Oscar\s+Hinjos.*Frontend Developer/s);
     expect(element.textContent).toContain('Disponible · Madrid');
     expect(element.querySelector('a[href="/#work"]')?.textContent).toContain('Ver proyectos');
     expect(element.querySelector('a[href="/#contact"]')?.textContent).toContain('Hablemos');
