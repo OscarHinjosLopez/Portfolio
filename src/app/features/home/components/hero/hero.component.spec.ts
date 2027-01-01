@@ -30,7 +30,7 @@ describe('HeroComponent', () => {
     element.querySelectorAll('button')[2].click();
     await fixture.whenStable();
     expect(element.querySelectorAll('[aria-pressed=true]')).toHaveLength(1);
-    expect(element.querySelector('[aria-pressed=true]')?.textContent).toBe('Original');
+    expect(element.querySelector('[aria-pressed=true]')?.textContent?.trim()).toBe('Original');
     expect(element.querySelector('img')).toBe(image);
   });
 });
