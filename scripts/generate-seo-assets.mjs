@@ -11,7 +11,7 @@ export async function siteUrl() {
   return url;
 }
 
-export const indexablePaths = ['/'];
+export const indexablePaths = ['/', '/proyectos/via/', '/proyectos/pliego/', '/proyectos/cota/'];
 const origin = await siteUrl();
 await writeFile(
   new URL('../public/robots.txt', import.meta.url),

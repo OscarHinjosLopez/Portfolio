@@ -12,11 +12,11 @@ describe('AboutComponent', () => {
       expect(element.querySelector('.intro')?.textContent).toContain(technology);
     }
     expect([...element.querySelectorAll('dl dt')].map((label) => label.textContent)).toEqual([
-      'BASE',
-      'EXPERIENCE',
-      'FOCUS',
-      'LANGUAGES',
-      'AVAILABILITY',
+      'UBICACIÓN',
+      'EXPERIENCIA',
+      'ESPECIALIDAD',
+      'IDIOMAS',
+      'MODALIDAD',
     ]);
     for (const value of ['Madrid · España', 'Desde 2022', 'Inglés B2']) {
       expect(element.querySelector('dl')?.textContent).toContain(value);
