@@ -1,48 +1,59 @@
 :host {
   display: block;
 }
-.stack-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 40px;
-  margin-top: 28px;
+#skills {
+  background: #e9edff;
 }
-.stack-category {
-  min-width: 0;
+.stack-layout {
+  margin-top: clamp(2rem, 4vw, 3.8rem);
+}
+.stack-category,
+.training {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1.7fr);
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  align-items: start;
+  border-top: 1px solid #b5bee1;
+  padding: clamp(1.5rem, 2.4vw, 2.4rem) 0;
 }
 h3 {
-  font-size: 15px;
+  font:
+    650 clamp(1.22rem, 1.6vw, 1.5rem)/1.2 'Sora',
+    sans-serif;
+  letter-spacing: -0.05em;
+  margin: 0;
 }
-.category-description {
-  color: #4a515c;
-  font-size: 16px;
-  margin-top: 6px;
+.training h3 {
+  margin-bottom: 0.4rem;
+}
+.category-description,
+.training-label {
+  color: #41475c;
+  font-size: 1.12rem;
+  margin: 0;
+  line-height: 1.45;
 }
 .technology-list {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.55rem;
+  margin: 0;
   padding: 0;
-  list-style: none;
-  margin-top: 16px;
 }
 .training {
-  border-top: 1px solid #d4d7cc;
-  margin-top: 28px;
-  padding-top: 20px;
+  padding-bottom: 0;
 }
-.training-heading {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
+.training ul {
+  grid-column: 2/-1;
 }
-.training-label {
-  color: #4a515c;
-  font-size: 14px;
-}
-@media (max-width: 600px) {
-  .stack-layout {
+@media (max-width: 54rem) {
+  .stack-category,
+  .training {
     grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .training ul {
+    grid-column: 1;
   }
 }

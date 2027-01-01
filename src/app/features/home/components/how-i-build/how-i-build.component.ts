@@ -6,6 +6,8 @@ interface BuildPrinciple {
   readonly label: string;
   readonly title: string;
   readonly description: string;
+  readonly source: string;
+  readonly action: string;
 }
 
 @Component({
@@ -17,34 +19,43 @@ interface BuildPrinciple {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HowIBuildComponent {
+  readonly code = 'https://github.com/OscarHinjosLopez/Portfolio/blob/main/projects/';
   readonly principles: readonly BuildPrinciple[] = [
     {
       index: '01',
-      label: 'ARCHITECTURE',
+      label: 'VÍA · ANGULAR',
       title: 'Arquitectura',
       description:
-        'Componentes reutilizables, separación clara de responsabilidades y TypeScript para construir una base preparada para crecer.',
+        'El plano y el itinerario leen el mismo resultado. Separé el cálculo de rutas en TypeScript para probar cierres de línea sin montar la interfaz.',
+      source: 'via/network.ts',
+      action: 'Ver el algoritmo',
     },
     {
       index: '02',
-      label: 'PERFORMANCE',
+      label: 'COTA · VUE 3',
       title: 'Rendimiento',
       description:
-        'Lazy loading, optimización de bundles y atención al coste de carga y renderizado de la aplicación.',
+        'Mover el cursor del perfil cambia la posición del marcador. Solo vuelvo a pintar el relieve cuando cambia la cámara, la luz o el tamaño del lienzo.',
+      source: 'cota/useTerrain.ts',
+      action: 'Ver el renderizado',
     },
     {
       index: '03',
-      label: 'QUALITY',
+      label: 'PLIEGO · REACT',
       title: 'Calidad',
       description:
-        'Testing, code review y procesos de entrega continua para mantener el código estable y mantenible.',
+        'Un arrastre puede emitir decenas de eventos. Las pruebas comprueban que basta con pulsar Deshacer una vez para recuperar el cartel anterior.',
+      source: 'pliego/art.test.mjs',
+      action: 'Ver las pruebas',
     },
     {
       index: '04',
-      label: 'UX & ACCESSIBILITY',
-      title: 'UX & Accesibilidad',
+      label: 'VÍA · HTML Y SVG',
+      title: 'Accesibilidad',
       description:
-        'Interfaces responsive, estados claros y buenas prácticas de accesibilidad siguiendo criterios WCAG.',
+        'Se puede elegir origen y destino con el teclado y leer cada tramo en una lista. El recorrido sigue siendo comprensible sin distinguir los colores del plano.',
+      source: 'via/app.html',
+      action: 'Ver la interfaz',
     },
   ];
 }

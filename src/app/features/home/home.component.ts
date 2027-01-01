@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroComponent } from './components/hero/hero.component';
-import { CredentialsStripComponent } from './components/credentials-strip/credentials-strip.component';
 import { TechStackComponent } from './components/tech-stack/tech-stack.component';
 
 import { SelectedWorkComponent } from './components/selected-work/selected-work.component';
@@ -16,7 +15,6 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
   standalone: true,
   imports: [
     HeroComponent,
-    CredentialsStripComponent,
     TechStackComponent,
     SelectedWorkComponent,
     ExperienceSectionComponent,
@@ -30,5 +28,5 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-  readonly sections = ['skills', 'experience', 'work', 'about', 'contact'];
+  readonly sections = ['work', 'experience', 'skills', 'about', 'contact'];
 }

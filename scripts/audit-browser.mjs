@@ -54,7 +54,8 @@ try {
       await page.locator('#primary-navigation').getByText('Proyectos', { exact: true }).click();
       await page.waitForURL('**/#work');
     }
-    assert.equal(await page.locator('#work app-project-card').count(), 0);
+    assert.equal(await page.locator('#work article').count(), 3);
+    assert.equal(await page.locator('#work a.open').count(), 3);
     assert.equal(
       await page.locator('.portrait-photo').evaluate((img) => img.complete && img.naturalWidth > 0),
       true,

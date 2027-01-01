@@ -91,7 +91,33 @@ for (const [route, title, heading, types, image] of routes) {
     `${file}: content + complete metadata + JSON-LD (${Buffer.byteLength(scripts[0][1])} bytes) OK`,
   );
 }
-for (const image of ['home']) {
+const demos = ['via', 'pliego', 'cota'];
+for (const slug of demos) {
+  const html = await readFile(path.join(root, 'proyectos', slug, 'index.html'), 'utf8');
+  const base = origin + '/proyectos/' + slug + '/';
+  const links = html.match(/<link\b[^>]*>/gi) ?? [];
+  const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
+  const link = links.find((tag) => attribute(tag, 'rel') === 'canonical');
+  assert.ok(link);
+  assert.equal(attribute(link, 'href'), base);
+  const get = (name) =>
+    attribute(
+      tags.find((tag) => [attribute(tag, 'property'), attribute(tag, 'name')].includes(name)) ?? '',
+      'content',
+    );
+  assert.equal(get('og:url'), base);
+  assert.equal(get('og:image'), origin + '/assets/og/' + slug + '.png');
+  assert.equal(get('twitter:image'), get('og:image'));
+  assert.equal(get('og:description'), get('description'));
+  assert.ok(get('og:title').includes('Oscar Hinjos'));
+  assert.ok(get('og:image:alt').length > 15);
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(json);
+  const structured = JSON.parse(json);
+  assert.equal(structured['@type'], 'WebApplication');
+  assert.equal(structured.url, base);
+}
+for (const image of ['home', ...demos]) {
   const png = await readFile(path.join(root, 'assets/og', `${image}.png`));
   assert.equal(png.subarray(1, 4).toString(), 'PNG');
   assert.equal(png.readUInt32BE(16), 1200);
@@ -124,7 +150,7 @@ assert.match(
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 assert.deepEqual(
   [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]),
-  routes.map((route) => origin + route[0]),
+  [origin + '/', ...demos.map((slug) => origin + '/proyectos/' + slug + '/')],
 );
 await stat(path.join(root, '404/index.html'));
-console.log('Three static routes, robots, sitemap (exactly 1 URL), OG asset: OK');
+console.log('Portfolio, demos, robots, sitemap (4 URLs) and 4 social previews: OK');

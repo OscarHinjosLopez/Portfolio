@@ -22,13 +22,13 @@ export class TechStackComponent {
   readonly categories: readonly StackCategory[] = [
     {
       id: 'frontend-core',
-      title: 'Frontend Core',
-      description: 'Interfaces modernas y aplicaciones web orientadas a producto.',
+      title: 'Desarrollo web',
+      description: 'Lenguajes y herramientas que utilizo para construir interfaces web.',
       technologies: ['Angular', 'TypeScript', 'RxJS', 'React', 'JavaScript', 'HTML5', 'CSS3'],
     },
     {
       id: 'angular-ecosystem',
-      title: 'Angular Ecosystem',
+      title: 'Angular',
       description: 'Arquitectura basada en componentes, estado reactivo y flujos asíncronos.',
       technologies: [
         'Angular 16+',
@@ -42,14 +42,15 @@ export class TechStackComponent {
     },
     {
       id: 'react-ecosystem',
-      title: 'React Ecosystem',
-      description: 'Interfaces y funcionalidades desarrolladas con React y su ecosistema.',
+      title: 'React',
+      description:
+        'Componentes, gestión de estado y bibliotecas de interfaz para aplicaciones empresariales.',
       technologies: ['React', 'Hooks', 'Context', 'Redux', 'MUI'],
     },
     {
       id: 'quality-performance',
-      title: 'Quality & Performance',
-      description: 'Testing, rendimiento, accesibilidad y mantenibilidad.',
+      title: 'Calidad web',
+      description: 'Pruebas de componentes, revisión de código, rendimiento y accesibilidad.',
       technologies: [
         'Jest',
         'React Testing Library',
@@ -62,13 +63,13 @@ export class TechStackComponent {
     },
     {
       id: 'apis-delivery',
-      title: 'APIs & Delivery',
+      title: 'Integración y entrega',
       description: 'Integración con servicios y trabajo dentro de procesos de entrega continua.',
       technologies: ['REST APIs', 'Git', 'CI/CD', 'Jira', 'Scrum', 'Kanban'],
     },
     {
       id: 'backend-knowledge',
-      title: 'Backend Knowledge',
+      title: 'Backend',
       description: 'Conocimiento complementario para colaborar eficazmente con equipos backend.',
       technologies: ['Node.js', 'C#', '.NET', 'Python'],
     },

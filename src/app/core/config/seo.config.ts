@@ -4,7 +4,7 @@ export const SEO = {
   home: {
     title: 'Oscar Hinjos | Frontend Engineer | Angular & TypeScript',
     description:
-      'Frontend Engineer especializado en Angular, TypeScript y RxJS. Conoce la experiencia, las tecnologías y el perfil profesional de Oscar Hinjos.',
+      'Oscar Hinjos, desarrollador frontend en Madrid. Prueba tres proyectos interactivos en Angular, React y Vue y consulta su código, experiencia y CV.',
     canonicalPath: '/',
     robots: 'index,follow',
     type: 'website',

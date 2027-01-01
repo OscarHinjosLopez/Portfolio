@@ -28,9 +28,9 @@ export class NavbarComponent {
   });
   private readonly router = inject(Router);
   readonly links = [
-    { label: 'Stack', fragment: 'skills' },
-    { label: 'Experiencia', fragment: 'experience' },
     { label: 'Proyectos', fragment: 'work' },
+    { label: 'Experiencia', fragment: 'experience' },
+    { label: 'Stack', fragment: 'skills' },
     { label: 'Sobre mí', fragment: 'about' },
   ] as const;
 

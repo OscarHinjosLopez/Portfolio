@@ -3,85 +3,98 @@
 }
 article {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 32px;
-  padding: 28px 0;
-  border-top: 1px solid #d4d7cc;
-  transition: background 0.3s;
-}
-article:hover {
-  background: #f0f1eb;
-}
-.metadata {
-  color: #4a515c;
-  font-size: 16px;
-  font-weight: 600;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 2rem;
+  border-top: 1px solid #cccfc9;
+  padding: clamp(2rem, 3vw, 3rem) 0;
 }
 .index {
-  color: #2446d9;
-  font-size: 13px;
+  display: none;
 }
-.years {
-  margin-top: 8px;
-}
-.content {
-  min-width: 0;
-}
-h3 {
-  font-size: 21px;
-  line-height: 1.4;
-}
-.company::before {
-  content: ' · ';
+.years,
+.sector {
+  font:
+    600 0.85rem/1.35 ui-monospace,
+    Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 .sector,
+.company {
+  color: #2446d9;
+}
+.company::before {
+  content: ' / ';
+}
 .location,
 .period {
-  color: #4a515c;
-  font-size: 14px;
+  color: #4b505c;
+  font-size: 1.05rem;
 }
-.sector {
-  margin-bottom: 8px;
+h3 {
+  font:
+    650 clamp(1.65rem, 2.5vw, 2.6rem)/1.14 'Sora',
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0.6rem 0;
 }
 .summary {
-  color: #4a515c;
-  margin-top: 12px;
+  max-width: 45rem;
+  line-height: 1.5;
+  font-size: clamp(1.12rem, 1.42vw, 1.32rem);
+  margin: 1.1rem 0;
 }
 details {
-  margin-top: 12px;
-  font-size: 16px;
-  color: #4a515c;
+  margin: 1.2rem 0;
 }
 summary {
   cursor: pointer;
-  text-underline-offset: 4px;
+  color: #2141c6;
+  font-weight: 650;
+  list-style: none;
+  width: fit-content;
+  padding: 0.5rem 0;
 }
-summary:hover {
-  text-decoration: underline;
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: '+';
+  margin-right: 0.55rem;
+  font:
+    1.2rem/1 ui-monospace,
+    monospace;
+}
+details[open] summary::before {
+  content: '−';
 }
 .highlights {
-  padding-left: 20px;
-  margin: 12px 0;
+  padding-left: 1.25rem;
+  max-width: 45rem;
+  margin-top: 0.75rem;
+}
+.highlights li + li {
+  margin-top: 0.55rem;
 }
 .technologies {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   list-style: none;
+  margin: 1rem 0 0;
   padding: 0;
-  margin-top: 16px;
+  gap: 0.5rem;
 }
-@media (max-width: 600px) {
+@media (max-width: 50rem) {
   article {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
   }
-  .metadata {
-    display: flex;
-    gap: 12px;
-    align-items: center;
+  .company {
+    display: block;
+    margin-top: 0.2em;
   }
-  .years {
-    margin: 0;
+  .company::before {
+    content: none;
   }
 }

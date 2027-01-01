@@ -1,0 +1,40 @@
+name: Portfolio and interactive projects
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            projects/package-lock.json
+      - run: npm ci
+      - name: Network, geometry, history and terrain
+        run: npm run test:projects
+      - name: Angular components and routing
+        run: npm test -- --watch=false
+      - name: Generate the portfolio and the three demos
+        run: npm run build
+      - name: Check static pages and links
+        run: |
+          npm run check:prerender
+          node scripts/check-links.mjs
+      - name: Install Chromium on the runner
+        run: ./projects/node_modules/.bin/playwright install --with-deps chromium
+      - name: Navigation, responsive layouts, accessibility and exports
+        run: npm run test:browser

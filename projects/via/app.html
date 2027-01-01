@@ -1,0 +1,272 @@
+<header>
+  <a href="/#work" class="back">← <span>Porfolio</span></a>
+  <h1>
+    <svg width="35" height="29" viewBox="0 0 35 29" aria-hidden="true">
+      <path fill="#dc331e" d="M0 0h9l8 16 8-16h10L20 29h-6Z" /></svg
+    >Vía
+  </h1>
+  <span class="mono">Red simulada</span>
+</header>
+<main>
+  <aside class="panel" aria-label="Planificador">
+    <div class="inputs">
+      <h2>Tu trayecto</h2>
+      <div class="fields">
+        <label
+          >Origen
+          <select #a [value]="from()" (change)="from.set(a.value)" (focus)="pick.set('from')">
+            @for (s of sorted; track s.id) {
+              <option [value]="s.id" [selected]="s.id === from()">{{ s.name }}</option>
+            }
+          </select>
+        </label>
+        <button
+          type="button"
+          class="swap"
+          aria-label="Intercambiar origen y destino"
+          (click)="swap()"
+        >
+          ⇅
+        </button>
+        <label
+          >Destino
+          <select #b [value]="to()" (change)="to.set(b.value)" (focus)="pick.set('to')">
+            @for (s of sorted; track s.id) {
+              <option [value]="s.id" [selected]="s.id === to()">{{ s.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <div class="switch" role="group" aria-label="Preferencia de viaje">
+        <button [attr.aria-pressed]="!direct()" (click)="direct.set(false)">Más rápido</button>
+        <button [attr.aria-pressed]="direct()" (click)="direct.set(true)">Menos cambios</button>
+      </div>
+      <label class="check"
+        ><input #lift type="checkbox" (change)="accessible.set(lift.checked)" /> Accesos con
+        ascensor</label
+      >
+      <label class="fault"
+        >Simular cierre
+        <select #closedLine (change)="closed.set(closedLine.value)" [value]="closed()">
+          <option value="">Ninguna línea</option>
+          @for (l of network; track l.id) {
+            <option [value]="l.id">L{{ l.id }} · {{ l.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      @if (trip(); as route) {
+        @if (from() === to()) {
+          <p>Ya estás en tu destino. Elige otra estación para calcular una ruta.</p>
+        } @else {
+          <div class="summary">
+            <strong>{{ route.minutes }}<small>&nbsp;min</small></strong>
+            <span
+              >{{ route.count }} {{ route.count === 1 ? 'parada' : 'paradas' }}<br />
+              {{
+                route.legs.length === 1
+                  ? 'Sin transbordos'
+                  : route.legs.length -
+                    1 +
+                    (route.legs.length === 2 ? ' transbordo' : ' transbordos')
+              }}</span
+            >
+          </div>
+          <ol>
+            @for (leg of route.legs; track $index; let last = $last) {
+              <li [style.--line]="leg.line.color">
+                <strong
+                  >{{ leg.stops[0].name }} → {{ leg.stops[leg.stops.length - 1].name }}</strong
+                >
+                <span class="line">L{{ leg.line.id }}</span> Hacia {{ leg.direction }} ·
+                {{ leg.minutes }} min
+                @if (leg.stops.length > 2) {
+                  <details>
+                    <summary>Ver paradas</summary>
+                    @for (s of leg.stops.slice(1, -1); track s.id) {
+                      <p>{{ s.name }}</p>
+                    }
+                  </details>
+                }
+              </li>
+              @if (!last) {
+                <li class="change">Transbordo · {{ transfer }} min</li>
+              }
+            }
+          </ol>
+        }
+      } @else {
+        <strong>No hay conexión.</strong>
+        @if (accessibleWarning()) {
+          <p>El origen o el destino no tiene ascensor. Prueba otra estación.</p>
+        } @else {
+          <p>La línea cerrada deja una estación sin servicio.</p>
+        }
+        <button
+          class="restore"
+          (click)="closed.set(''); accessible.set(false); lift.checked = false"
+        >
+          Restablecer servicio y filtros
+        </button>
+      }
+    </div>
+  </aside>
+  <section class="atlas" aria-label="Red de transporte">
+    <div class="mapbar">
+      <div>
+        <span class="mono">Pulsar para fijar</span>
+        <div class="switch">
+          <button [attr.aria-pressed]="pick() === 'from'" (click)="pick.set('from')">Origen</button>
+          <button [attr.aria-pressed]="pick() === 'to'" (click)="pick.set('to')">Destino</button>
+        </div>
+      </div>
+      <div class="scale">
+        <button [disabled]="zoom() === 1" (click)="scale(-0.5)" aria-label="Alejar">−</button>
+        <button (click)="scale(-3)" [attr.aria-label]="'Restablecer zoom, ' + zoom() * 100 + '%'">
+          {{ zoom() * 100 }}%
+        </button>
+        <button [disabled]="zoom() >= 3" (click)="scale(0.5)" aria-label="Acercar">+</button>
+      </div>
+    </div>
+    <svg
+      class="map"
+      [attr.viewBox]="view()"
+      [class.zoomed]="zoom() > 1"
+      role="img"
+      aria-label="Plano esquemático. También puedes elegir las estaciones en el planificador."
+      [attr.tabindex]="zoom() > 1 ? 0 : null"
+      (keydown)="key($event)"
+      (pointerdown)="begin($event)"
+      (pointermove)="move($event)"
+      (pointerup)="end()"
+      (pointercancel)="end()"
+    >
+      <defs>
+        <pattern
+          id="blocks"
+          width="93"
+          height="66"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(-24)"
+        >
+          <path
+            d="M1 1H90V63H1Z M34 1V63M1 36H90M73 36V63"
+            fill="none"
+            stroke="#d7d6cf"
+            stroke-width="1.25"
+          />
+        </pattern>
+        <pattern
+          id="hatch"
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <path d="M1 0V6" stroke="#646464" stroke-width="2" />
+        </pattern>
+      </defs>
+      <path fill="#f3f1e9" d="M0 0h1000v710H0z" />
+      <path fill="url(#blocks)" d="M0 0h1000v710H0z" />
+      <path
+        fill="#dbe4c6"
+        d="M0 340L112 283 174 393 75 419 0 401ZM517 0H734L615 116 555 94ZM773 710H894L855 622 753 641ZM210 525L264 502 276 594 244 609Z"
+      />
+      <path
+        d="M-25 225C165 243 154 547 334 530S576 353 691 503 880 516 1037 447"
+        fill="none"
+        stroke="#f9f8f2"
+        stroke-width="46"
+      />
+      <path
+        d="M-25 225C165 243 154 547 334 530S576 353 691 503 880 516 1037 447"
+        fill="none"
+        stroke="#a8d7e9"
+        stroke-width="35"
+      />
+      <g fill="none" stroke="#c5c6be" stroke-width="3">
+        <path
+          d="M32 584L380 236 850 236 1000 86M21 564L355 230 850 230 1000 80M129 710L563 276H1000"
+        />
+        <path d="M320 50H644L760 166V452L592 620H320L235 535V135Z" stroke-dasharray="3 5" />
+      </g>
+      @for (l of network; track l.id) {
+        <polyline
+          [attr.points]="l.path"
+          [attr.stroke]="closed() === l.id ? '#6d6c68' : l.color"
+          [attr.stroke-dasharray]="closed() === l.id ? '5 12' : null"
+          opacity=".46"
+          stroke-width="10"
+        />
+      }
+      @for (leg of trip()?.legs; track $index) {
+        <polyline [attr.points]="points(leg.stops)" stroke="#fff" stroke-width="23" />
+        <polyline
+          [attr.points]="points(leg.stops)"
+          [attr.stroke]="leg.line.color"
+          stroke-width="15"
+        />
+      }
+      @for (s of stops; track s.id) {
+        <g
+          [attr.transform]="'translate(' + s.x + ' ' + s.y + ')'"
+          (click)="selectStop(s.id)"
+          class="stop"
+        >
+          <title>{{ s.name }} · {{ s.lift ? 'Con ascensor' : 'Sin ascensor' }}</title>
+          <circle r="24" fill="transparent" />
+          <circle
+            [attr.r]="s.interchange ? 10 : 7"
+            [attr.fill]="s.lift || !accessible() ? '#fff' : 'url(#hatch)'"
+            [attr.stroke-width]="active().has(s.id) ? 5 : 3"
+            stroke="#171814"
+          />
+          @if (from() === s.id || to() === s.id) {
+            <path
+              fill="#171814"
+              stroke="white"
+              stroke-width="2"
+              d="M0 0Q-21-19-21-34a21 21 0 1 1 42 0Q21-19 0 0Z"
+            />
+            <text y="-27" text-anchor="middle" fill="#fff" font-size="21" font-weight="800">
+              {{ from() === s.id ? 'A' : 'B' }}
+            </text>
+          }
+          @if (!compact() || zoom() > 1 || active().has(s.id) || s.id === from() || s.id === to()) {
+            <text
+              class="name"
+              [attr.x]="s.side ? 15 : 0"
+              [attr.text-anchor]="s.side ? 'start' : 'middle'"
+              [attr.y]="from() === s.id || to() === s.id ? 34 : s.offset"
+              [class.mobile]="compact() && zoom() === 1"
+            >
+              {{ s.name }}
+            </text>
+          }
+        </g>
+      }
+    </svg>
+    <div class="key">
+      <span class="mono">Líneas</span>
+      @for (l of network; track l.id) {
+        <span class="line" [class.closed]="l.id === closed()" [style.--line]="l.color"
+          >L{{ l.id }}</span
+        >
+      }
+      <small>{{
+        accessible()
+          ? 'Rayada · sin ascensor'
+          : zoom() > 1
+            ? 'Arrastra o usa las flechas'
+            : 'Amplía para ver el detalle'
+      }}</small>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Vía · Ejercicio de movilidad con datos ficticios</span
+  ><a href="https://github.com/OscarHinjosLopez/Portfolio/tree/main/projects/via"
+    >Código en GitHub ↗</a
+  >
+</footer>

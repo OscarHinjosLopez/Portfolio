@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "files": [
+    "main.ts",
+    "network.ts"
+  ]
+}

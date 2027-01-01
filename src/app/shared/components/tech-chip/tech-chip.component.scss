@@ -5,20 +5,21 @@
   align-items: center;
   max-width: 100%;
   padding: v.$space-1 v.$space-3;
-  border: 1px solid v.$border;
+  border: 1px solid #bdc3cf;
   border-radius: v.$radius-pill;
-  background: v.$surface-primary;
-  color: v.$text-secondary;
+  background: rgba(#fff,.5);
+  color: #242a39;
   font-family: v.$font-family;
-  font-size: v.$font-caption;
+  font-size: .923rem;
+  font-weight: 550;
   line-height: v.$line-height-body;
   overflow-wrap: anywhere;
 }
 
 :host([data-variant='emphasis']) {
-  background: rgba(v.$accent, 0.08);
+  background: v.$accent;
   border-color: rgba(v.$accent-secondary, 0.4);
-  color: v.$text-primary;
+  color: #fff;
 }
 
 :host([data-variant='subtle']) {
