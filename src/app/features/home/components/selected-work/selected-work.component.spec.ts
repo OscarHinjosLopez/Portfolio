@@ -1,13 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { SelectedWorkComponent } from './selected-work.component';
+
 describe('SelectedWorkComponent', () => {
-  it('keeps the projects anchor without provisional projects or links', async () => {
+  it('links each project to its demo, code and implementation notes', async () => {
     TestBed.configureTestingModule({ imports: [SelectedWorkComponent] });
     const fixture = TestBed.createComponent(SelectedWorkComponent);
     await fixture.whenStable();
-    const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('#work')).toBeTruthy();
-    expect(element.querySelector('h2')?.textContent).toBe('Proyectos');
-    expect(element.querySelectorAll('article, a').length).toBe(0);
+    const root = fixture.nativeElement as HTMLElement;
+    const cards = root.querySelectorAll('#work article');
+    expect(cards).toHaveLength(3);
+    for (const [i, slug] of ['via', 'pliego', 'cota'].entries()) {
+      const card = cards[i];
+      expect(card.querySelector('a.open')?.getAttribute('href')).toBe('/proyectos/' + slug + '/');
+      expect(card.querySelector('a.repo')?.getAttribute('href')).toBe(
+        'https://github.com/OscarHinjosLopez/Portfolio/tree/main/projects/' + slug,
+      );
+      expect(card.querySelector('img')?.getAttribute('src')).toBe('/assets/work/' + slug + '.svg');
+      expect(card.querySelector('details summary')).toBeTruthy();
+      expect(card.textContent).toContain(['Angular', 'React', 'Vue 3'][i]);
+    }
   });
 });

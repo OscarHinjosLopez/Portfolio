@@ -11,9 +11,9 @@ import { EXPERIENCES } from '../../data/experience.data';
     <div class="container">
       <app-section-heading
         id="experience-heading"
-        eyebrow="03 / EXPERIENCE"
+        eyebrow="03 / TRAYECTORIA"
         title="Experiencia profesional"
-        description="Experiencia desarrollando y evolucionando aplicaciones web en entornos enterprise, sector público, industria y producto SaaS."
+        description="Desde 2022 he trabajado en producto SaaS, industria, sector público y aplicaciones empresariales."
       />
       <div class="timeline">
         @for (experience of experiences; track experience.id; let index = $index) {

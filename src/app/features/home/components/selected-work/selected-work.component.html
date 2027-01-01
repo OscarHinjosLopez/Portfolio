@@ -1,0 +1,32 @@
+<section class="work" id="work" aria-labelledby="work-heading">
+  <div class="container">
+    <div class="topline">
+      <h2 id="work-heading">Proyectos<span>.</span></h2>
+      <p>Tres aplicaciones para probar en el navegador.</p>
+    </div>
+    <div class="gallery">
+      @for (project of projects; track project.slug; let n = $index) {
+        <article [attr.aria-labelledby]="'title-' + project.slug">
+          <a class="open" [href]="'/proyectos/' + project.slug + '/'"
+            [attr.aria-label]="'Abrir demo de ' + project.title + ' con ' + project.framework">
+            <div class="cover">
+              <img [src]="'/assets/work/' + project.slug + '.svg'" width="720" height="800"
+                loading="lazy" decoding="async" alt="" />
+            </div>
+            <div class="byline"><span>0{{ n + 1 }} / {{ project.category }}</span><b>{{ project.framework }}</b></div>
+            <h3 [id]="'title-' + project.slug">{{ project.title }}</h3>
+            <p>{{ project.intro }}</p>
+            <span class="cta">Abrir demo <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="repo" [href]="source + project.slug" [attr.aria-label]="'Código de ' + project.title + ' en GitHub'">
+            Código <span aria-hidden="true">↗</span>
+          </a>
+          <details>
+            <summary>{{ project.question }}</summary>
+            <p>{{ project.note }}</p>
+          </details>
+        </article>
+      }
+    </div>
+  </div>
+</section>

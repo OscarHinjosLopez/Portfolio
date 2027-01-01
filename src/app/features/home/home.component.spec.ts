@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
-  it('renders Hero, credentials and stack in order inside a single main landmark', async () => {
+  it('renders Hero, projects and experience in order inside a single main landmark', async () => {
     TestBed.configureTestingModule({ imports: [HomeComponent], providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(HomeComponent);
     await fixture.whenStable();
@@ -13,10 +13,9 @@ describe('HomeComponent', () => {
     expect(element.querySelectorAll('h1').length).toBe(1);
     expect([...element.querySelector('main')!.children].map((child) => child.tagName)).toEqual([
       'APP-HERO',
-      'APP-CREDENTIALS-STRIP',
-      'APP-TECH-STACK',
-      'APP-EXPERIENCE-SECTION',
       'APP-SELECTED-WORK',
+      'APP-EXPERIENCE-SECTION',
+      'APP-TECH-STACK',
       'APP-HOW-I-BUILD',
       'APP-ABOUT',
       'APP-CONTACT',

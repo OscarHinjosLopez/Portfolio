@@ -49,16 +49,16 @@ describe('NavbarComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
     const links = [...element.querySelectorAll('#primary-navigation a')];
     expect(links.map((link) => link.textContent?.trim())).toEqual([
-      'Stack',
-      'Experiencia',
       'Proyectos',
+      'Experiencia',
+      'Stack',
       'Sobre mí',
       'Contacto',
     ]);
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      '/#skills',
-      '/#experience',
       '/#work',
+      '/#experience',
+      '/#skills',
       '/#about',
       '/#contact',
     ]);
@@ -105,7 +105,7 @@ describe('NavbarComponent', () => {
     element.querySelector<HTMLAnchorElement>('#primary-navigation a')?.click();
     await fixture.whenStable();
     expect(fixture.componentInstance.menuOpen()).toBe(false);
-    expect(TestBed.inject(Router).url).toBe('/#skills');
+    expect(TestBed.inject(Router).url).toBe('/#work');
   });
 
   it('navigates to About and closes the mobile menu', async () => {

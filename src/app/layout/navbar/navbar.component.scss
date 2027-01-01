@@ -124,3 +124,7 @@ header {
   font-size: 16px;
   font-weight: 600;
 }
+
+.brand { font-weight: 800; letter-spacing: -.085em; font-size: 1.75rem; }
+.navigation-links a[aria-current='location'] { color: #2346d9; text-decoration: underline; text-underline-offset: .35em; }
+.navigation-panel > a:hover { background: #2346d9; color: #fff; }
