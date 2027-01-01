@@ -97,11 +97,14 @@ for (const slug of demos) {
   const base = origin + '/proyectos/' + slug + '/';
   const links = html.match(/<link\b[^>]*>/gi) ?? [];
   const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
-  const link = links.find(tag => attribute(tag, 'rel') === 'canonical');
+  const link = links.find((tag) => attribute(tag, 'rel') === 'canonical');
   assert.ok(link);
   assert.equal(attribute(link, 'href'), base);
-  const get = name => attribute(tags.find(tag =>
-    [attribute(tag, 'property'), attribute(tag, 'name')].includes(name)) ?? '', 'content');
+  const get = (name) =>
+    attribute(
+      tags.find((tag) => [attribute(tag, 'property'), attribute(tag, 'name')].includes(name)) ?? '',
+      'content',
+    );
   assert.equal(get('og:url'), base);
   assert.equal(get('og:image'), origin + '/assets/og/' + slug + '.png');
   assert.equal(get('twitter:image'), get('og:image'));
@@ -147,7 +150,7 @@ assert.match(
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 assert.deepEqual(
   [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]),
-  [origin + '/', ...demos.map(slug => origin + '/proyectos/' + slug + '/')],
+  [origin + '/', ...demos.map((slug) => origin + '/proyectos/' + slug + '/')],
 );
 await stat(path.join(root, '404/index.html'));
 console.log('Portfolio, demos, robots, sitemap (4 URLs) and 4 social previews: OK');

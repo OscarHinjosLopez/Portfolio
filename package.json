@@ -14,7 +14,7 @@
     "audit:lighthouse": "node scripts/lighthouse.mjs",
     "covers": "node --experimental-strip-types scripts/render-covers.mjs",
     "build:via": "ng build via",
-    "build:studio": "npm --prefix projects install --include=dev --no-audit --no-fund && npm --prefix projects run build",
+    "build:studio": "npm --prefix projects ci --include=dev --no-audit --no-fund && npm --prefix projects run build",
     "test:projects": "node --experimental-strip-types --test projects/via/network.test.mjs projects/pliego/art.test.mjs projects/cota/terrain.test.mjs",
     "test:browser": "node projects/smoke.mjs",
     "preview": "node scripts/preview.mjs"

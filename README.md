@@ -33,6 +33,7 @@ Abrir [127.0.0.1:4173](http://127.0.0.1:4173). Para trabajar solo en la portada 
 - [Portada](src/app/features/home) · Angular genera HTML estático. La [configuración](src/app/core/config) reúne los datos de contacto, el dominio y los metadatos. La [navegación](src/app/layout) sigue la sección visible.
 - [Portadas de proyectos](scripts/render-covers.mjs) · El proceso de compilación dibuja las tres imágenes a partir del grafo de Vía, las ecuaciones de Pliego y el relieve de Cota. La página principal solo carga las ilustraciones.
 - [Aplicaciones](projects) · Angular CLI compila Vía como segundo proyecto. [Vite](projects/vite.config.mjs) crea las entradas independientes de React y Vue. Las dependencias de estas dos aplicaciones se instalan durante `npm run build` en `projects/`.
+- [Enlaces compartidos](projects/share-cards.mjs) · Cada página incluye una imagen social de 1200 × 630 píxeles. La generación utiliza las fuentes y las ilustraciones del proyecto. Las cuatro URL aparecen en el mapa del sitio.
 - [Despliegue](vercel.json) · Vercel sirve el directorio `dist/oscar-portfolio/browser`. Las rutas directas a las demos funcionan al recargar la página. Las rutas desconocidas conservan el estado HTTP 404.
 
 ## Verificación
@@ -47,6 +48,6 @@ npm --prefix projects exec -- playwright install chromium
 npm run test:browser
 ```
 
-El [flujo de integración](.github/workflows/frontend.yml) ejecuta las pruebas de dominio y de componentes, compila las cuatro páginas y abre el resultado con Playwright. Las [pruebas de navegador](projects/smoke.mjs) recorren las demos a 360, 768 y 1366 píxeles, analizan la accesibilidad con axe y validan el contenido de los archivos exportados.
+El [flujo de integración](.github/workflows/frontend.yml) ejecuta las pruebas de dominio y de componentes, compila las cuatro páginas y abre el resultado con Playwright. Las [pruebas de navegador](projects/smoke.mjs) recorren las demos a 320, 360, 768 y 1366 píxeles, analizan la accesibilidad con axe y validan el contenido de los archivos exportados.
 
 La revisión con lector de pantalla sigue siendo manual. Los informes históricos de `reports/` corresponden a versiones anteriores.

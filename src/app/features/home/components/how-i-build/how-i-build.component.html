@@ -15,7 +15,9 @@
           </div>
           <h3>{{ principle.title }}</h3>
           <p>{{ principle.description }}</p>
-          <a [href]="code + principle.source">{{ principle.action }} <span aria-hidden="true">↗</span></a>
+          <a [href]="code + principle.source"
+            >{{ principle.action }} <span aria-hidden="true">↗</span></a
+          >
         </li>
       }
     </ol>

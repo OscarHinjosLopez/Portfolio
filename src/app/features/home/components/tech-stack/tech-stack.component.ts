@@ -43,7 +43,8 @@ export class TechStackComponent {
     {
       id: 'react-ecosystem',
       title: 'React',
-      description: 'Componentes, gestión de estado y bibliotecas de interfaz para aplicaciones empresariales.',
+      description:
+        'Componentes, gestión de estado y bibliotecas de interfaz para aplicaciones empresariales.',
       technologies: ['React', 'Hooks', 'Context', 'Redux', 'MUI'],
     },
     {

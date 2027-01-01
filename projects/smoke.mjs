@@ -16,7 +16,8 @@ async function checkPage(page, name) {
   assert.ok(overflow <= 1, name + ' overflows by ' + overflow + 'px');
   const report = await new AxeBuilder({ page }).analyze();
   for (const { id, impact, nodes } of report.violations) {
-    const description = name + ' ' + impact + ' ' + id + ' ' + nodes.map(n => n.target).join(' | ');
+    const description =
+      name + ' ' + impact + ' ' + id + ' ' + nodes.map((n) => n.target).join(' | ');
     console.log(description, nodes[0].failureSummary);
     problems.push(description);
   }
@@ -48,16 +49,18 @@ async function checkExport(page, format) {
 
 async function run(width) {
   const context = await browser.newContext({
-    viewport: { width, height: 900 }, locale: 'es-ES', reducedMotion: 'reduce',
+    viewport: { width, height: 900 },
+    locale: 'es-ES',
+    reducedMotion: 'reduce',
   });
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
-  page.on('pageerror', error => problems.push(error.message));
-  page.on('response', response => {
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('response', (response) => {
     if (response.status() >= 400) problems.push(response.status() + ' ' + response.url());
   });
-  const button = name => page.getByRole('button', { name, exact: true });
-  const open = async slug => {
+  const button = (name) => page.getByRole('button', { name, exact: true });
+  const open = async (slug) => {
     await page.locator('#work a.open[href*="' + slug + '"]').click();
     await page.waitForURL(origin + '/proyectos/' + slug + '/');
     await page.locator('h1').waitFor();
@@ -66,6 +69,14 @@ async function run(width) {
     await page.getByRole('link', { name: /Porfolio/ }).click();
     await page.waitForURL(origin + '/#work');
     await page.locator('#work h2').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    // Native fragment jumps and Angular router navigation should land at the same offset.
+    await expect.poll(() => page.evaluate(() => {
+      const top = document.querySelector('#work').getBoundingClientRect().top;
+      const header = document.querySelector('app-navbar header') || document.querySelector('header');
+      const gap = top - header.getBoundingClientRect().bottom;
+      return gap >= -1 && gap <= 26;
+    })).toBe(true);
   };
   try {
     await page.goto(origin);
@@ -77,9 +88,18 @@ async function run(width) {
     assert.equal(await images.count(), 4);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
-      await image.evaluate(img => img.decode());
+      await image.evaluate((img) => img.decode());
     }
     await checkPage(page, width + ' home');
+    for (const article of await page.locator('#work article').all()) {
+      const first = await article.locator('.open').boundingBox();
+      const last = await article.locator('.repo').boundingBox();
+      assert.ok(first.x + first.width <= last.x, 'Demo and source buttons overlap');
+      const summary = article.locator('summary');
+      await summary.click();
+      await expect(article.locator('details p')).toBeVisible();
+      await summary.click();
+    }
 
     await open('via');
     const summary = page.locator('.summary strong').first();
@@ -97,6 +117,18 @@ async function run(width) {
     await open('pliego');
     await checkPage(page, width + ' pliego');
     await button('Umbral').click();
+    const paper = page.locator('.paper');
+    await paper.scrollIntoViewIfNeeded();
+    const bounds = await paper.boundingBox();
+    const horizontal = page.getByRole('slider', { name: 'Eje horizontal' });
+    const start = await horizontal.inputValue();
+    await page.mouse.move(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * 0.5);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x + bounds.width * 0.7, bounds.y + bounds.height * 0.5, { steps: 8 });
+    await page.mouse.up();
+    await expect(horizontal).not.toHaveValue(start);
+    await button('Deshacer').click();
+    await expect(horizontal).toHaveValue(start);
     const title = page.getByLabel('Título', { exact: true });
     await title.fill('MATERIA');
     await title.blur();
@@ -126,9 +158,9 @@ async function run(width) {
 
 try {
   browser = await chromium.launch();
-  for (const width of [1366, 360, 768]) await run(width);
+  for (const width of [1366, 360, 768, 320]) await run(width);
   assert.deepEqual(problems, []);
 } finally {
   await browser?.close();
-  await new Promise(resolve => server.close(resolve));
+  await new Promise((resolve) => server.close(resolve));
 }

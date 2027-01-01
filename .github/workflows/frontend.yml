@@ -13,13 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            projects/package-lock.json
       - run: npm ci
       - name: Network, geometry, history and terrain
         run: npm run test:projects
@@ -27,67 +30,6 @@ jobs:
         run: npm test -- --watch=false
       - name: Generate the portfolio and the three demos
         run: npm run build
-      - name: Review reproducible installs and source formatting for this change
-        if: always() && github.head_ref == 'frontend-showcase'
-        run: |
-          node --input-type=module <<'JS'
-          import { appendFile, readFile } from 'node:fs/promises';
-          import { format, resolveConfig } from 'prettier';
-          const review = async (path, code) => {
-            await appendFile(process.env.GITHUB_STEP_SUMMARY,
-              '<details><summary>' + path + '</summary>\n\n~~~~\n' + code.trimEnd() + '\n~~~~\n\n</details>\n\n');
-          };
-          const lock = 'projects/package-lock.json';
-          await review(lock, await readFile(lock, 'utf8'));
-          const files = [
-            "projects/via/network.ts",
-            "projects/via/main.ts",
-            "projects/via/app.html",
-            "projects/via/styles.css",
-            "projects/via/index.html",
-            "projects/via/network.test.mjs",
-            "projects/pliego/art.ts",
-            "projects/pliego/Poster.tsx",
-            "projects/pliego/export.ts",
-            "projects/pliego/main.tsx",
-            "projects/pliego/style.css",
-            "projects/pliego/index.html",
-            "projects/pliego/art.test.mjs",
-            "projects/cota/terrain.ts",
-            "projects/cota/trails.ts",
-            "projects/cota/useTerrain.ts",
-            "projects/cota/main.ts",
-            "projects/cota/index.html",
-            "projects/cota/App.vue",
-            "projects/cota/style.css",
-            "projects/cota/terrain.test.mjs",
-            "projects/vite.config.mjs",
-            "scripts/render-covers.mjs",
-            "src/app/features/home/components/hero/hero.component.ts",
-            "src/app/features/home/components/hero/hero.component.html",
-            "src/app/features/home/components/hero/hero.component.scss",
-            "src/app/features/home/components/selected-work/selected-work.component.ts",
-            "src/app/features/home/components/selected-work/selected-work.component.html",
-            "src/app/features/home/components/selected-work/selected-work.component.scss",
-            "src/app/layout/navbar/navbar.component.scss",
-            "src/app/features/home/components/tech-stack/tech-stack.component.html",
-            "src/app/features/home/components/how-i-build/how-i-build.component.html",
-            "src/app/features/home/components/tech-stack/tech-stack.component.scss",
-            "src/app/features/home/components/experience-item/experience-item.component.scss",
-            "projects/smoke.mjs",
-            "src/app/features/home/components/how-i-build/how-i-build.component.ts",
-            "src/app/features/home/components/how-i-build/how-i-build.component.scss",
-            "src/app/features/home/components/tech-stack/tech-stack.component.ts",
-            "scripts/check-prerender.mjs",
-            "projects/share-cards.mjs"
-          ];
-          for (const filepath of files) {
-            const code = await readFile(filepath, 'utf8');
-            const config = await resolveConfig(filepath);
-            const result = await format(code, { ...config, filepath });
-            if (code !== result) await review(filepath, result);
-          }
-          JS
       - name: Check static pages and links
         run: |
           npm run check:prerender

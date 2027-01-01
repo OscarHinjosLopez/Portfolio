@@ -121,6 +121,17 @@ header {
   font-weight: 600;
 }
 
-.brand { font-weight: 800; letter-spacing: -.06em; font-size: 1.75rem; }
-.navigation-links a[aria-current='location'] { color: #1837b8; text-decoration: underline; text-underline-offset: .35em; }
-.navigation-panel > a:hover { background: #2346d9; color: #fff; }
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-size: 1.75rem;
+}
+.navigation-links a[aria-current='location'] {
+  color: #1837b8;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.navigation-panel > a:hover {
+  background: #2346d9;
+  color: #fff;
+}
