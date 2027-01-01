@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium } from '@playwright/test';
+import { chromium, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startStaticServer } from '../scripts/static-server.mjs';
 
@@ -70,7 +70,7 @@ async function run(width) {
   try {
     await page.goto(origin);
     await button('Original').click();
-    assert.equal(await button('Original').getAttribute('aria-pressed'), 'true');
+    await expect(button('Original')).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('link', { name: 'Ver proyectos', exact: true }).click();
     await page.waitForURL(origin + '/#work');
     const images = page.locator('.portrait-photo, #work img');
@@ -83,15 +83,15 @@ async function run(width) {
 
     await open('via');
     const summary = page.locator('.summary strong').first();
-    assert.match(await summary.innerText(), /14\s*min/);
+    await expect(summary).toHaveText(/14\s*min/);
     await checkPage(page, width + ' via');
     await button('Menos cambios').click();
-    assert.match(await summary.innerText(), /20\s*min/);
+    await expect(summary).toHaveText(/20\s*min/);
     await button('Intercambiar origen y destino').click();
     await button('Acercar').click();
-    assert.equal(await button('Restablecer zoom').innerText(), '150%');
+    await expect(button('Restablecer zoom')).toHaveText('150%');
     await page.getByLabel('Simular cierre').selectOption('4');
-    assert.match(await summary.innerText(), /14\s*min/);
+    await expect(summary).toHaveText(/14\s*min/);
     await back();
 
     await open('pliego');
@@ -101,9 +101,9 @@ async function run(width) {
     await title.fill('MATERIA');
     await title.blur();
     await button('Deshacer').click();
-    assert.equal(await title.inputValue(), 'FORMA');
+    await expect(title).toHaveValue('FORMA');
     await button('Rehacer').click();
-    assert.equal(await title.inputValue(), 'MATERIA');
+    await expect(title).toHaveValue('MATERIA');
     for (const format of ['svg', 'png']) await checkExport(page, format);
     await back();
 
@@ -113,11 +113,11 @@ async function run(width) {
     await page.locator('#trail').selectOption('2');
     const position = page.getByRole('slider', { name: 'Posición en la ruta' });
     await position.press('End');
-    assert.equal(await position.inputValue(), '240');
+    await expect(position).toHaveValue('240');
     await button('Día').click();
     await button('Reproducir recorrido').click();
     await button('Pausar recorrido').click();
-    assert.notEqual(await position.inputValue(), '240');
+    await expect(position).not.toHaveValue('240');
     await back();
   } finally {
     await context.close();
