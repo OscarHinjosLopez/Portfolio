@@ -55,7 +55,9 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "src/styles.scss"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "static",
             "outputPath": "dist/oscar-portfolio"
@@ -98,6 +100,46 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        }
+      }
+    },
+    "via": {
+      "projectType": "application",
+      "root": "projects/via",
+      "sourceRoot": "projects/via",
+      "prefix": "via",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/via/main.ts",
+            "index": "projects/via/index.html",
+            "tsConfig": "projects/via/tsconfig.app.json",
+            "styles": [
+              "projects/via/styles.css"
+            ],
+            "outputPath": {
+              "base": "dist/oscar-portfolio/browser/proyectos/via",
+              "browser": ""
+            },
+            "baseHref": "/proyectos/via/",
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": false
+            },
+            "outputHashing": "all",
+            "budgets": [
+              {
+                "type": "initial",
+                "maximumWarning": "400kB",
+                "maximumError": "650kB"
+              }
+            ]
+          }
         }
       }
     }

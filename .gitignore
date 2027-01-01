@@ -47,3 +47,7 @@ Thumbs.db
 # Full local Lighthouse runs; commit compact summaries instead.
 /reports/lighthouse/*/*-[0-9].json
 /reports/redesign/
+
+# Generated from project sources during builds
+/public/assets/work/
+/projects/node_modules/

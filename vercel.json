@@ -12,6 +12,10 @@
       "dest": "/design-system/index.html"
     },
     {
+      "src": "/proyectos/(via|pliego|cota)/?",
+      "dest": "/proyectos/$1/index.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
